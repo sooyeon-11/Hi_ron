@@ -23,9 +23,9 @@
     <a href="#top" class="nav__brand">Hi_ron</a>
     <ul class="nav__menu">
       <li><a href="#top" data-target="top">Profile</a></li>
-      <li><a href="#ig" data-target="ig">Instagram</a></li>
       <li><a href="#yt" data-target="yt">YouTube</a></li>
-      <li><a href="#tt" data-target="tt">TikTok</a></li>
+      <li><a href="#ig" data-target="sns">Instagram</a></li>
+      <li><a href="#tt" data-target="sns">TikTok</a></li>
       <li><a href="#about" data-target="about">About</a></li>
     </ul>
   </div>
@@ -49,10 +49,11 @@
       <p class="hero__sub">DANCER · CREATOR</p>
       <p class="hero__tag">대한민국의 왁킹 댄서이자 틱톡커, 댄스 유튜버.<br>춤과 일상, 다채로운 이야기를 전하는 올라운드 크리에이터.</p>
       <ul class="hero__meta">
-        <li><strong>활동</strong><span>댄서 · 틱톡커 · 유튜버</span></li>
-        <li><strong>전문</strong><span>왁킹(Waacking) · 손댄스</span></li>
-        <li><strong>데뷔</strong><span>2022.02.14 (TikTok Live)</span></li>
-        <li><strong>별명</strong><span>이론 언니 · 하이론</span></li>
+        <li><strong>활동</strong><span>왁킹 댄서 · 틱톡커 · 댄스 유튜버</span></li>
+        <li><strong>전문</strong><span>왁킹(Waacking) · 손댄스 · 받아추기</span></li>
+        <li><strong>데뷔</strong><span>2022.01.28 (TikTok 첫 영상)</span></li>
+        <li><strong>팬애칭</strong><span>메로나 🍈</span></li>
+        <li><strong>별명</strong><span>손댄스좌 · 쿼카론 · 이론 언니</span></li>
       </ul>
       <div class="hero__cta">
         <a class="btn btn--ig" href="https://www.instagram.com/_hi_ron/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -71,27 +72,6 @@
     </div>
   </div>
 </header>
-
-<!-- ===== INSTAGRAM ===== -->
-<section class="feed feed--ig" id="ig">
-  <div class="container">
-    <div class="feed__bar">
-      <div class="feed__titleset">
-        <h2 class="feed__title">Instagram</h2>
-        <span class="feed__badge">NEW</span>
-      </div>
-      <a class="more" href="https://www.instagram.com/_hi_ron/" target="_blank" rel="noopener">
-        <span>전체 보기</span>
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-    <div class="grid" id="igGrid">
-      <div class="skeleton"></div><div class="skeleton"></div>
-      <div class="skeleton"></div><div class="skeleton"></div>
-      <div class="skeleton"></div><div class="skeleton"></div>
-    </div>
-  </div>
-</section>
 
 <!-- ===== YOUTUBE ===== -->
 <section class="feed feed--yt" id="yt">
@@ -113,22 +93,53 @@
   </div>
 </section>
 
-<!-- ===== TIKTOK ===== -->
-<section class="feed feed--tt" id="tt">
+<!-- ===== INSTAGRAM + TIKTOK (한 섹션, 좌우 절반) ===== -->
+<section class="feed feed--social" id="sns">
   <div class="container">
-    <div class="feed__bar">
-      <div class="feed__titleset">
-        <h2 class="feed__title">TikTok</h2>
-        <span class="feed__badge">NEW</span>
+    <div class="social">
+
+      <!-- Instagram -->
+      <div class="social__col" id="ig">
+        <div class="feed__bar">
+          <div class="feed__titleset">
+            <h2 class="feed__title">Instagram</h2>
+            <span class="feed__badge">NEW</span>
+          </div>
+          <a class="more" href="https://www.instagram.com/_hi_ron/" target="_blank" rel="noopener">
+            <span>전체 보기</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <!-- Instagram 공개 프로필 임베드 (최근 게시물 자동 반영, 가입·키 불필요) -->
+        <div class="embed embed--ig" id="igEmbed">
+          <iframe src="https://www.instagram.com/_hi_ron/embed/"
+                  title="하이론 Instagram" loading="lazy"
+                  frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+        </div>
       </div>
-      <a class="more" href="https://www.tiktok.com/@_hi_ron" target="_blank" rel="noopener">
-        <span>전체 보기</span>
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-    <div class="grid grid--tt" id="ttGrid">
-      <div class="skeleton skeleton--v"></div><div class="skeleton skeleton--v"></div>
-      <div class="skeleton skeleton--v"></div><div class="skeleton skeleton--v"></div>
+
+      <!-- TikTok -->
+      <div class="social__col" id="tt">
+        <div class="feed__bar">
+          <div class="feed__titleset">
+            <h2 class="feed__title">TikTok</h2>
+            <span class="feed__badge">NEW</span>
+          </div>
+          <a class="more" href="https://www.tiktok.com/@_hi_ron" target="_blank" rel="noopener">
+            <span>전체 보기</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <!-- TikTok 공식 크리에이터 임베드 (최신 영상 자동 반영) -->
+        <div class="embed embed--tt" id="ttEmbed">
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@_hi_ron"
+                      data-unique-id="_hi_ron" data-embed-type="creator"
+                      style="min-width:288px;">
+            <section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@_hi_ron?refer=creator_embed">@_hi_ron</a></section>
+          </blockquote>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -143,9 +154,9 @@
       <h3 class="block__title">🌸 개요</h3>
       <p class="block__lead">
         하이론은 대한민국의 <strong>왁킹 댄서(왁커)</strong>이자 <strong>틱톡커</strong>, <strong>댄스 유튜버</strong>입니다.
-        전문 댄서 실력과 유쾌하고 솔직한 말투를 무기로 인스타그램 · 유튜브 · 틱톡 · 스레드 등
-        거의 모든 플랫폼에서 동일 핸들 <code>@_hi_ron</code>로 활동하며, 라이브 시청자와 함께 안무를 만들어가는
-        참여형 콘텐츠로 꾸준히 사랑받고 있습니다.
+        왁킹을 전공했고, 댄스 크루 <strong>카타르시스</strong>의 멤버로도 활동하고 있어요.
+        손댄스로 이름을 알렸고, 이후 <strong>받아추기</strong>와 <strong>몸치vs댄서</strong> 콘텐츠가 인기를 끌면서 본업이 댄서라는 사실도 널리 알려졌습니다.
+        인스타그램 · 유튜브 · 틱톡 · 스레드 등 거의 모든 플랫폼에서 같은 핸들 <code>@_hi_ron</code>을 씁니다.
       </p>
     </article>
 
@@ -153,13 +164,26 @@
     <article class="block">
       <h3 class="block__title">💡 예명의 유래</h3>
       <p>
-        대학 시절 실기 과목을 <em>이론</em>으로 공부하여 성공하며 <strong>"이론 언니"</strong>라는 별명이 생겼고,
-        본인의 성씨 <em>하(河)</em>를 붙여 <strong>하이론</strong>이 탄생했습니다.
-        만들고 보니 영어의 <em>Hi(안녕)</em> + <em>ron</em>이 합쳐진 의미도 되어 본인도 아주 마음에 들어한다고 합니다.
+        대학 시절 실기 과목을 <em>이론</em>으로 공부해서 성공하는 바람에 <strong>"이론 언니"</strong>라는 별명이 생겼고,
+        여기에 본인의 성씨 <em>하</em>를 붙여 <strong>하이론</strong>이 탄생했습니다.
+        만들고 보니 영어 인사 <em>Hi</em>와 <em>ron</em>을 합친 뜻도 되어서 본인도 마음에 들어했다고 해요.
       </p>
       <p class="muted">
-        ※ 본명은 공식적으로 공개하지 않았습니다. 10만 Q&amp;A 답변 때 본명을 밝히려 했으나 결국 비공개로 남겨두었으며,
-        <em>"하"</em>가 본인의 실제 성씨인 것만 확인된 상태입니다.
+        ※ 본명은 직접 언급하거나 적어두는 것을 좋아하지 않아 이 페이지에도 싣지 않았습니다. "하"가 실제 성씨인 것만 확인된 상태입니다.
+      </p>
+    </article>
+
+    <!-- 춤 전공 계기 -->
+    <article class="block">
+      <h3 class="block__title">🩰 춤을 업으로 삼기까지</h3>
+      <p>
+        어렸을 때부터 춤에 관심이 많아 늘 동아리 활동으로 춤을 춰왔습니다.
+        고3 때 <em>"잘하는 걸 할까, 좋아하는 걸 할까?"</em>를 고민하다가
+        <strong>"내가 하고 싶은 걸 잘하도록 만들자"</strong>고 마음먹고 댄서를 직업으로 택했어요.
+      </p>
+      <p style="margin-top:10px">
+        틱톡은 2021년 여름에 한 번 시도했지만, 매일 화장하고 영상을 찍는 게 힘들어 한 달 만에 그만뒀습니다.
+        2022년 초 새 계정으로 다시 시작한 것이 지금의 <code>@_hi_ron</code>이에요.
       </p>
     </article>
 
@@ -170,169 +194,259 @@
         <div class="tl">
           <div class="tl__dot"></div>
           <div class="tl__body">
-            <p class="tl__date">어린 시절 ~ 학창 시절</p>
-            <p>어렸을 때부터 춤에 관심이 많아 학교 동아리 활동으로 꾸준히 춤을 췄습니다.</p>
-          </div>
-        </div>
-        <div class="tl">
-          <div class="tl__dot"></div>
-          <div class="tl__body">
-            <p class="tl__date">고3</p>
-            <p>"내가 하고 싶은 것을 가장 잘하도록 만들자"고 결심하며 진로를 <strong>댄서</strong>로 확정. 이후 전문 댄서의 길을 걷게 됩니다.</p>
-          </div>
-        </div>
-        <div class="tl">
-          <div class="tl__dot"></div>
-          <div class="tl__body">
-            <p class="tl__date">대학 시절</p>
-            <p>실기 과목을 이론으로 공부해 우수한 성적을 거두며 <strong>"이론 언니"</strong>라는 별명을 얻음. 이것이 이후 예명의 기원이 됩니다.</p>
+            <p class="tl__date">2022.01.28</p>
+            <p>지금의 틱톡 계정을 만들고 <strong>첫 영상</strong> 업로드. 초기엔 먹방 위주의 푸드 카테고리로 활동했습니다.</p>
           </div>
         </div>
         <div class="tl">
           <div class="tl__dot"></div>
           <div class="tl__body">
             <p class="tl__date">2022.02.14</p>
-            <p>발렌타인데이에 <strong>TikTok 첫 라이브</strong> 개시. 이 날이 공식적인 크리에이터 데뷔일입니다.</p>
+            <p>발렌타인데이에 <strong>틱톡 첫 라이브</strong>.</p>
           </div>
         </div>
         <div class="tl">
           <div class="tl__dot"></div>
           <div class="tl__body">
-            <p class="tl__date">트위치 시절</p>
-            <p>Twitch에서 방송을 진행하다가, 한국 트위치 철수 이후 <strong>치지직(CHZZK)</strong>으로 이동해 방송을 이어갔습니다.</p>
+            <p class="tl__date">2022.04.17</p>
+            <p><strong>유튜브 첫 영상</strong> 업로드.</p>
           </div>
         </div>
         <div class="tl">
           <div class="tl__dot"></div>
           <div class="tl__body">
-            <p class="tl__date">2023.08</p>
-            <p>틱톡 팔로워 <strong>15만</strong> 달성. 손댄스와 댄스 챌린지 콘텐츠가 해외 팬들에게도 퍼지며 글로벌 인지도 확대.</p>
+            <p class="tl__date">2022.09.06</p>
+            <p>첫 손댄스 <strong>「넌 내꺼야」</strong> 업로드. 이후 손댄스가 대표 콘텐츠가 됩니다.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="tl__dot"></div>
+          <div class="tl__body">
+            <p class="tl__date">2022.11.07</p>
+            <p>틱톡 팔로워 <strong>10만</strong> 달성. 12월 15일엔 틱톡 크리에이터 나잇에 초청받았어요.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="tl__dot"></div>
+          <div class="tl__body">
+            <p class="tl__date">2023.01.21</p>
+            <p>첫 <strong>받아추기</strong>(OMG) 업로드. 쇼츠에서 처음으로 조회수가 크게 터지며 이름을 알린 계기.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="tl__dot"></div>
+          <div class="tl__body">
+            <p class="tl__date">2023.02.02</p>
+            <p><strong>트위치</strong> 방송 시작. 3월 22일 제휴 스트리머가 되었습니다.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="tl__dot"></div>
+          <div class="tl__body">
+            <p class="tl__date">2023.03.30</p>
+            <p>유튜브 구독자 <strong>1만</strong> 달성. 8월 19일엔 틱톡 팔로워 <strong>15만</strong>.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="tl__dot"></div>
+          <div class="tl__body">
+            <p class="tl__date">2023.11.04 ~ 06</p>
+            <p>광안리 <strong>월드크리에이터 페스티벌</strong> 초청. 다이나믹 듀오와 「출첵」 받아추기도 만들었어요.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="tl__dot"></div>
+          <div class="tl__body">
+            <p class="tl__date">2024.01</p>
+            <p>오랜 꿈이던 <strong>개인 스튜디오</strong> 마련. 댄스 거울을 설치하고 <strong>튜토리얼</strong> 콘텐츠 시작.</p>
           </div>
         </div>
         <div class="tl">
           <div class="tl__dot"></div>
           <div class="tl__body">
             <p class="tl__date">2024.02.27</p>
-            <p>Twitch 한국 서비스 종료로 스트리밍 방송 일시 중단.</p>
-          </div>
-        </div>
-        <div class="tl">
-          <div class="tl__dot"></div>
-          <div class="tl__body">
-            <p class="tl__date">2024.03</p>
-            <p>틱톡 팔로워 <strong>20만</strong> 돌파. 국내외 팬덤이 함께 성장.</p>
+            <p>트위치 한국 서비스 종료로 트위치 방송 종료. 3월 1일 틱톡 팔로워 <strong>20만</strong> 달성.</p>
           </div>
         </div>
         <div class="tl">
           <div class="tl__dot"></div>
           <div class="tl__body">
             <p class="tl__date">2024.05.09</p>
-            <p>네이버 <strong>치지직(CHZZK)</strong>에서 첫 방송 송출. 새로운 플랫폼에서 라이브 소통 이어감.</p>
+            <p>네이버 <strong>치지직(CHZZK)</strong> 방송 시작 (2025.05.26까지).</p>
           </div>
         </div>
         <div class="tl">
           <div class="tl__dot"></div>
           <div class="tl__body">
-            <p class="tl__date">2024 신년</p>
-            <p>신규 스튜디오에 <strong>댄스 거울</strong>을 설치하고 댄스 <strong>튜토리얼 영상</strong> 콘텐츠 시작.</p>
+            <p class="tl__date">2024.06.12</p>
+            <p>시청자 투표로 팬애칭 <strong>「메로나」 🍈</strong> 결정.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="tl__dot"></div>
+          <div class="tl__body">
+            <p class="tl__date">2025.07</p>
+            <p>틱톡 팔로워 <strong>26만</strong> 달성(7.2). 7월 25일 첫 <strong>몸치vs댄서</strong> 영상이 크게 히트.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="tl__dot"></div>
+          <div class="tl__body">
+            <p class="tl__date">2025.08.09</p>
+            <p>유튜브 구독자 <strong>10만</strong> 달성. 8월 25일 라이브에서 <strong>실버버튼</strong> 언박싱.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="tl__dot"></div>
+          <div class="tl__body">
+            <p class="tl__date">2026.03.27</p>
+            <p>경남 양산에서 <strong>인천으로 상경</strong>해 독립한 뒤 첫 공식 방송.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="tl__dot"></div>
+          <div class="tl__body">
+            <p class="tl__date">2026.08.07</p>
+            <p>1st Digital Single <strong>「Hi It's Me」</strong> 발매.</p>
           </div>
         </div>
         <div class="tl">
           <div class="tl__dot"></div>
           <div class="tl__body">
             <p class="tl__date">현재</p>
-            <p>인스타 · 유튜브 · 틱톡을 중심으로 콘텐츠 활동 중. 휴식기를 거친 후 다시 즐겁게 방송 복귀.</p>
+            <p>틱톡 · 유튜브 · 인스타를 중심으로 활동 중. 라이브는 일과 병행하며 가끔 켜고, '하론하루' 브이로그를 종종 올립니다.</p>
           </div>
         </div>
       </div>
     </article>
 
+    <!-- 앨범 -->
+    <article class="block">
+      <h3 class="block__title">💿 1st Digital Single · Hi It's Me</h3>
+      <p>
+        2026년 8월 7일 발매한 첫 디지털 싱글입니다. 음반 발매 제의를 받고 만든 곡으로,
+        감각적인 <strong>하우스 사운드</strong> 위에 새로운 시작을 마주한 자신의 모습을 담았어요.
+        가사가 <strong>전부 영어</strong>인 것도 특징입니다.
+      </p>
+      <ul class="facts" style="margin-top:12px">
+        <li><strong>트랙</strong> — 01. Hi it's me (TITLE)</li>
+        <li><strong>작사</strong> — 홍지희, 하이론 · <strong>작곡</strong> — 홍지희</li>
+        <li><strong>하이잇츠미 챌린지</strong> — 직접 만든 챌린지를 여러 인플루언서와 함께 촬영했어요.</li>
+      </ul>
+    </article>
+
     <!-- 콘텐츠 스타일 -->
     <article class="block">
-      <h3 class="block__title">🎭 콘텐츠 스타일</h3>
+      <h3 class="block__title">🎭 콘텐츠</h3>
       <div class="tags">
-        <span class="tag">#왁킹</span>
         <span class="tag">#손댄스</span>
-        <span class="tag">#댄스챌린지</span>
+        <span class="tag">#받아추기</span>
+        <span class="tag">#몸치vs댄서</span>
         <span class="tag">#튜토리얼</span>
-        <span class="tag">#먹방</span>
-        <span class="tag">#브이로그</span>
+        <span class="tag">#하론하루</span>
         <span class="tag">#라이브소통</span>
       </div>
-      <p>
-        주력 콘텐츠는 <strong>왁킹</strong>과 <strong>손댄스</strong>를 기반으로 한 댄스 숏폼.
-        모든 손댄스는 <em>선곡부터 안무 제작까지 라이브 방송에서 시청자들의 의견을 받아 함께 만드는</em> 것이 특징이며,
-        팬과 진짜로 "같이 만드는" 참여형 콘텐츠로 탄탄한 팬덤을 구축했습니다.
-        2024년부터는 댄스 거울 스튜디오에서 촬영하는 <strong>튜토리얼 · 클래스</strong> 성격의 영상도 늘렸습니다.
+      <ul class="facts" style="margin-top:14px">
+        <li><strong>손댄스</strong> — 라이브 중 즉흥으로 만든 것이 시작. 모든 손댄스는 <em>선곡부터 안무까지 라이브에서 시청자 의견을 받아</em> 함께 만듭니다.</li>
+        <li><strong>받아추기</strong> — 댓글에 달린 동작들을 이어 붙여 안무를 만드는 콘텐츠. 2023년 신년 콘텐츠로 시작해 지금까지 장수 중이에요.</li>
+        <li><strong>몸치vs댄서</strong> — 2025년 7월 시작. 같은 안무를 몸치와 댄서가 함께 추는 콘텐츠로, 유튜브 쇼츠 인기 영상에 여러 편이 올라 있습니다.</li>
+        <li><strong>튜토리얼</strong> — 2024년 새 스튜디오의 댄스 거울로 찍은 안무 강좌. 현재는 쉬는 중.</li>
+        <li><strong>하론하루</strong> — 인천 상경 후 시작한 브이로그. 강력한 사투리 나레이션이 포인트.</li>
+      </ul>
+      <p style="margin-top:14px">
+        영상 도입부에선 늘 <strong>검지로 안경을 올리며 "컴온" 제스처</strong>를 하는 시그니처 포즈로 시작해요.
       </p>
+    </article>
+
+    <!-- 대표 영상 -->
+    <article class="block">
+      <h3 class="block__title">💃 대표 손댄스 · 인기 영상</h3>
+      <p>
+        2022년 9월 <strong>「넌 내꺼야」</strong>를 시작으로 수많은 손댄스를 만들어 <strong>"손댄스좌"</strong>라는 별명을 얻었습니다.
+      </p>
+      <div class="tags" style="margin-top:14px">
+        <span class="tag">넌 내꺼야</span>
+        <span class="tag">안녕</span>
+        <span class="tag">비밀얘기</span>
+        <span class="tag">Ditto</span>
+        <span class="tag">사랑이 찾아오나 봐</span>
+        <span class="tag">Cupid</span>
+        <span class="tag">부동의 첫사랑</span>
+        <span class="tag">마그네틱</span>
+        <span class="tag">검색어는</span>
+        <span class="tag">춘몽</span>
+      </div>
+      <ul class="facts" style="margin-top:14px">
+        <li><strong>735만</strong> — 쇼츠 「Q. 댄서보다 춤을 잘추는 몸치가 있다?」 (2025.07.29)</li>
+        <li><strong>683만</strong> — 틱톡 「이 챌린지 와이리 어렵노💢」 (2025.06.07)</li>
+        <li><strong>666만</strong> — 틱톡 「팝 유어 옹동 내가 알려줄게!」 (2024.01.29)</li>
+        <li><strong>507만</strong> — 쇼츠 「댓글에 있는 동작들로 만든 I AM 안무」 (2023.07.24)</li>
+      </ul>
+      <p class="muted" style="margin-top:8px">※ 조회수는 2026년 11월 10일 기준</p>
     </article>
 
     <!-- 먹방 -->
     <article class="block">
-      <h3 class="block__title">🍜 먹방 콘텐츠</h3>
+      <h3 class="block__title">🍜 라이브 먹방</h3>
       <p>
-        먹방 방송은 <strong>시청자 수가 특히 많이 몰리는</strong> 인기 콘텐츠.
-        트레이드마크는 종이에 메뉴를 적어 <strong>이마에 종이테이프로 붙이고 진행</strong>하는 특유의 연출입니다.
+        먹방은 평소 소통 방송보다 <strong>시청자가 더 많이 몰리던</strong> 인기 콘텐츠예요.
+        시작 멘트는 늘 <em>"하이! 론밀한 하이론의 오늘의 먹방!"</em>.
+        예전엔 메뉴를 묻는 질문이 계속 나와서 <strong>종이에 메뉴를 적어 이마에 붙이고</strong> 진행했고,
+        이후엔 시청자가 '먹어 / 먹지마'를 정하는 <strong>먹어먹지마</strong> 콘텐츠로 바뀌었습니다.
+        최근엔 라이브 먹방을 쉬고 있어요.
       </p>
       <div class="tags" style="margin-top:14px">
         <span class="tag">🌶️ 마라탕</span>
+        <span class="tag">🥘 마라샹궈</span>
+        <span class="tag">🍗 닭발튀김</span>
         <span class="tag">🔥 불닭</span>
-        <span class="tag">🥩 마라샹궈</span>
-        <span class="tag">🍗 BBQ 황금올리브</span>
+        <span class="tag">🥗 마라반</span>
       </div>
       <p style="margin-top:14px">
-        마라샹궈는 한 번 먹어보고 그 맛에 반해, 생각날 때마다 다시 찾는 단골 메뉴라고 합니다.
+        마라샹궈는 한 번 먹고 반해서 꾸준히 먹는 메뉴이고, 최애 음식은 <strong>닭발튀김</strong>입니다.
+        치킨은 푸라닭 블랙알리오 순살, 버거는 맥도날드 슈비 버거를 가장 좋아해요.
       </p>
     </article>
 
     <!-- 별명 -->
     <article class="block">
-      <h3 class="block__title">🏷️ 별명 모음</h3>
+      <h3 class="block__title">🏷️ 별명 · 유행어</h3>
       <ul class="facts">
         <li><strong>이론 언니</strong> — 대학 시절 실기 과목을 이론 공부로 정복하며 얻은 원조 별명. 예명의 시작점.</li>
-        <li><strong>하이론</strong> — "하(성씨) + 이론언니"에서 탄생한 현재 활동명. 영어 Hi + ron의 뉘앙스까지 마음에 들어함.</li>
-        <li><strong>쿼카</strong> — 라이브 시청자들이 <em>동물 쿼카를 닮았다</em>며 붙여준 귀여운 별명.</li>
+        <li><strong>손댄스좌</strong> — 손댄스를 수없이 만들면서 붙은 별명.</li>
+        <li><strong>쿼카론</strong> — 동물 쿼카를 닮았다며 라이브 시청자들이 붙여준 별명.</li>
+        <li><strong>고군론투</strong> — 라이브에서 '고군분투' 게임을 깨려고 열심히 고군분투하던 모습에서 생긴 별명.</li>
+        <li><strong>"어쩌고 저쩌고"</strong> — 설명하기 애매할 때 쓰는 유행어.</li>
+        <li><strong>"안물어봤다 요다야 이야이야오"</strong> — 시청자가 궁금하지 않은 TMI를 남발할 때 노래와 춤으로 받아치는 유행어.</li>
       </ul>
-    </article>
-
-    <!-- 대표 손댄스 -->
-    <article class="block">
-      <h3 class="block__title">💃 대표 손댄스 · 챌린지</h3>
-      <p>
-        2022년 <strong>"넌 내꺼야 손댄스"</strong>를 시작으로 수많은 손댄스를 직접 제작·안무했습니다.
-        조회수가 폭발적으로 상승하며 <strong>하이론을 대표하는 콘텐츠</strong>로 자리 잡았고,
-        특히 <strong>해외 팬들이 챌린지에 참여</strong>하면서 글로벌 바이럴로 확장된 것이 특징입니다.
-      </p>
-      <div class="tags" style="margin-top:14px">
-        <span class="tag">넌 내꺼야 손댄스</span>
-        <span class="tag">안녕 손댄스</span>
-        <span class="tag">라이브 합작 안무</span>
-        <span class="tag">K-POP 손댄스 커버</span>
-      </div>
     </article>
 
     <!-- 방송 플랫폼 -->
     <article class="block">
       <h3 class="block__title">📡 방송 플랫폼 이력</h3>
       <ul class="facts">
-        <li><strong>Twitch</strong> — 초창기 라이브 방송 플랫폼. 2024.02.27 한국 서비스 종료로 이동.</li>
-        <li><strong>TikTok Live</strong> — 2022.02.14 발렌타인데이에 첫 라이브. 지금도 주력 소통 채널.</li>
-        <li><strong>치지직(CHZZK)</strong> — 2024.05.09 첫 방송. 네이버 공식 스트리밍 플랫폼 이전.</li>
-        <li><strong>YouTube</strong> — 댄스 튜토리얼 · 커버 · 브이로그 영상 아카이브.</li>
+        <li><strong>TikTok Live</strong> — 2022.02.14 첫 라이브. 지금도 주력 채널이며, 2025년 6월부터 후원 스티커별 리액션 음원이 나옵니다.</li>
+        <li><strong>Twitch</strong> — 2023.02.02 ~ 2024.02.27 (391일). 닉네임 '나는야 하이론'. 한국 서비스 종료로 마무리.</li>
+        <li><strong>치지직(CHZZK)</strong> — 2024.05.09 ~ 2025.05.26 (382일). 유입이 적어 틱톡 라이브로 복귀.</li>
+        <li><strong>YouTube</strong> — 2022.04.17 첫 영상. 2025년 구독자 10만을 넘겨 실버버튼을 받았어요.</li>
       </ul>
+      <p class="muted" style="margin-top:8px">
+        ※ 틱톡 구독자는 '메로나' 마크와 하이론 이모티콘, 구독자 전용 디스코드, 게임 시참 우선권 혜택을 받습니다.
+      </p>
     </article>
 
     <!-- 재미있는 사실 -->
     <article class="block">
       <h3 class="block__title">✨ Fun Facts</h3>
       <ul class="facts">
-        <li><strong>228살?</strong> — 틱톡에 본인을 "228살"이라고 소개하는 밈. 1795년생이면 토끼띠라서 실제 띠와 맞아떨어진다는 섬세한 설정.</li>
-        <li><strong>팬과 함께 만드는 안무</strong> — 선곡 · 동작 · 구성까지 전부 라이브 시청자 의견 반영. 팬참여형 제작의 모범사례.</li>
-        <li><strong>🍈 멜론 이모지</strong> — SNS 닉네임 옆에 붙는 트레이드마크. 팬들 사이에서도 같은 이모지로 인증.</li>
-        <li><strong>전 플랫폼 통일 핸들</strong> — Instagram · YouTube · TikTok · Threads까지 전부 동일한 <code>@_hi_ron</code>.</li>
-        <li><strong>이마 메뉴판</strong> — 먹방 시작 시 종이에 메뉴를 써서 이마에 테이프로 붙이는 시그니처 연출.</li>
-        <li><strong>글로벌 인기</strong> — 해외 팬들이 손댄스 챌린지에 자발적으로 참여하며 K-숏폼 대표 크리에이터로 자리매김.</li>
-        <li><strong>스튜디오 댄스 거울</strong> — 2024년부터 본인 스튜디오에 댄스 거울을 설치해 튜토리얼 · 클래스 영상 촬영.</li>
+        <li><strong>228살?</strong> — 틱톡 검색창에 '하이론 228kg'이 뜨자 이걸 역이용해 방송에서 "228살"이라고 소개하는 밈. 228살이면 1795년생인데, 우연히도 실제 띠와 같은 토끼띠예요.</li>
+        <li><strong>🍈 메로나</strong> — 팬애칭. 팬들은 닉네임 뒤에 메론 이모지(🍈)를 붙여요.</li>
+        <li><strong>안경</strong> — 고도근시라 예전에 맞춘 안경을 계속 쓰고, 대신 다양한 무도수 안경으로 변신. 후보로 넣었던 빨간 안경이 인기가 많아 실제로 사기도 했어요.</li>
+        <li><strong>최애 캐릭터</strong> — 쿠로미, 쵸파, 쿼카, 맹구. 게임은 발로란트(최애 요원 레이즈)와 롤토체스.</li>
+        <li><strong>안 좋아하는 것</strong> — 커피, 민트초코, 젤리, 신 음식, 느끼한 음식.</li>
+        <li><strong>어릴 적 꿈</strong> — 피아니스트.</li>
+        <li><strong>실버버튼</strong> — 라이브에서 가장 잘 보이는 뒤쪽 선반 한가운데에 전시해 두었어요.</li>
+        <li><strong>MBTI</strong> — '뼈엔프제'라 불릴 만큼 뼛속까지 ENFJ. 그런데 요즘 주변에선 T 같다는 말을 자주 듣는다고.</li>
       </ul>
     </article>
 

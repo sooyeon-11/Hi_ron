@@ -1,28 +1,17 @@
 /* =========================================================
  *  하이론 Official Page · Purple Theme
  *  - Nav: 스크롤 감지, 활성 섹션 강조, 모바일 토글
- *  - Feeds: YouTube(공식 RSS) / IG · TikTok(RSSHub)
- *    ※ IG/TikTok 자동 반영은 공용 인스턴스가 차단되면 실패할 수 있음.
- *      그 경우 "바로가기" 버튼으로 자연스럽게 대체됨.
+ *  - Feeds: YouTube(Data API v3 → 공식 RSS 폴백)
+ *           Instagram(공개 프로필 임베드 iframe, index.html)
+ *           TikTok(공식 크리에이터 임베드 embed.js)
  * ========================================================= */
 
 const CFG = {
   ytChannelId: 'UCKaOOqrNTBu2R3IXTytSmlw',
   igUser: '_hi_ron',
-  ttUser: '_hi_ron',
 
   // YouTube Data API v3 키 (공개 데이터 전용)
   ytApiKey: 'AIzaSyBrtU1vqbXutUpQ8UgINPjfcwAEzIDY_k4',
-
-  // RSS.app 피드 (트라이얼 만료 시 fallback)
-  igRssUrl: 'https://rss.app/feeds/p8CTG1jfNagXzbZ0.xml',
-  ttRssUrl: 'https://rss.app/feeds/JAjYlz5tbk87PLQk.xml',
-
-  rsshubHosts: [
-    'https://rsshub.app',
-    'https://rss.shab.fun',
-    'https://rsshub.rssforever.com',
-  ],
 };
 
 const $  = (s, p=document) => p.querySelector(s);
@@ -140,27 +129,6 @@ function parseRSSXML(xmlStr){
   });
 }
 
-/** Instagram CDN 이미지는 403 방지용으로 weserv.nl 프록시 경유 */
-function proxyImage(url) {
-  if (!url) return '';
-  // cdninstagram / fbcdn / tiktokcdn 등 hotlink 차단 CDN은 프록시 경유
-  if (/cdninstagram|fbcdn|tiktokcdn|akamaized|ibyteimg/.test(url)) {
-    // weserv는 http/https 모두 지원, 프로토콜 프리픽스 제거해서 전달
-    const clean = url.replace(/^https?:\/\//, '');
-    return `https://images.weserv.nl/?url=${encodeURIComponent(clean)}&w=600&output=jpg`;
-  }
-  return url;
-}
-
-async function fetchFromRsshub(pathname){
-  let lastErr;
-  for (const host of CFG.rsshubHosts){
-    try { const items = await fetchRSS(`${host}${pathname}`); if (items?.length) return items; }
-    catch (e) { lastErr = e; }
-  }
-  throw lastErr || new Error('RSSHub all failed');
-}
-
 /* =============== CARD & FALLBACK =============== */
 function card({href, thumb, title, date, badge, play}){
   return `
@@ -229,48 +197,50 @@ async function loadYouTube(){
   }
 }
 
-async function loadInstagram(){
-  const grid = $('#igGrid');
-  try{
-    const items = CFG.igRssUrl
-      ? await fetchRSS(CFG.igRssUrl)
-      : await fetchFromRsshub(`/instagram/user/${CFG.igUser}`);
-    grid.innerHTML = items.slice(0,6).map(it => {
-      const raw = it.thumbnail
-        || (it.description && (it.description.match(/<img[^>]+src="([^"]+)"/)||[])[1])
-        || '';
-      const thumb = proxyImage(raw);
-      return card({ href: it.link, thumb, title:(it.title||'').slice(0,120), date: it.pubDate });
-    }).join('');
-    if (!grid.children.length) throw new Error('empty');
-  }catch(e){
-    console.warn('[IG]', e);
-    fallback(grid, 'Instagram', `https://www.instagram.com/${CFG.igUser}/`);
-  }
+/** TikTok 공식 크리에이터 임베드: embed.js 로드 실패 시 바로가기 버튼으로 대체 */
+function loadTikTokEmbed(){
+  const box = $('#ttEmbed');
+  if (!box) return;
+  const s = document.createElement('script');
+  s.src = 'https://www.tiktok.com/embed.js';
+  s.async = true;
+  s.onerror = () => fallback(box, 'TikTok', 'https://www.tiktok.com/@_hi_ron');
+  document.body.appendChild(s);
 }
 
-async function loadTikTok(){
-  const grid = $('#ttGrid');
-  try{
-    const items = CFG.ttRssUrl
-      ? await fetchRSS(CFG.ttRssUrl)
-      : await fetchFromRsshub(`/tiktok/user/@${CFG.ttUser}`);
-    grid.innerHTML = items.slice(0,8).map(it => {
-      const raw = it.thumbnail
-        || (it.description && (it.description.match(/<img[^>]+src="([^"]+)"/)||[])[1])
-        || '';
-      const thumb = proxyImage(raw);
-      return card({ href: it.link, thumb, title:(it.title||'').slice(0,80), date: it.pubDate, play:true });
-    }).join('');
-    if (!grid.children.length) throw new Error('empty');
-  }catch(e){
-    console.warn('[TT]', e);
-    fallback(grid, 'TikTok', `https://www.tiktok.com/@${CFG.ttUser}`);
-  }
+/** Instagram 프로필 임베드 높이를 내용에 맞춰 아래 흰 여백 제거
+ *  1순위: 인스타가 보내는 MEASURE 메시지의 실제 높이
+ *  2순위: 폭 기반 계산 (프로필 헤더 + 게시물 3열 × 2줄) */
+function fitInstagramEmbed(){
+  const frame = $('#igEmbed iframe');
+  if (!frame) return;
+  let measured = false;
+
+  const HEADER = 158; // 프로필 헤더(아바타·팔로워) 높이
+  const FOOTER = 64;  // 하단 "전체 프로필 보기" 버튼 영역 (CSS에서 잘라냄)
+  const byWidth = () => {
+    if (measured) return;
+    frame.style.height = Math.round(HEADER + (frame.clientWidth / 3) * 2 + FOOTER) + 'px';
+  };
+
+  window.addEventListener('message', (e) => {
+    if (!/^https:\/\/([a-z0-9-]+\.)*instagram\.com$/.test(e.origin)) return;
+    if (e.source !== frame.contentWindow) return;
+    let data = e.data;
+    try { if (typeof data === 'string') data = JSON.parse(data); } catch { return; }
+    const h = data?.details?.height;
+    if (data?.type === 'MEASURE' && h > 100){
+      measured = true;
+      frame.style.height = Math.ceil(h) + 'px';
+    }
+  });
+
+  byWidth();
+  new ResizeObserver(byWidth).observe(frame);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   loadYouTube();
-  loadInstagram();
-  loadTikTok();
+  loadTikTokEmbed();
+  fitInstagramEmbed();
 });

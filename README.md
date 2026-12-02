@@ -15,8 +15,8 @@
 | 플랫폼 | 방식 |
 |---|---|
 | YouTube | 공식 RSS (Atom) |
-| Instagram | [rss.app](https://rss.app) 생성 피드 |
-| TikTok | [rss.app](https://rss.app) 생성 피드 |
+| Instagram | 공개 프로필 임베드 (`instagram.com/_hi_ron/embed/` iframe) |
+| TikTok | 공식 크리에이터 임베드 (`tiktok.com/embed.js`) |
 
 ## 로컬 실행
 
